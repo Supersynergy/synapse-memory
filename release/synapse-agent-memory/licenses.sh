@@ -78,6 +78,8 @@ if [ "$mode" = generate ]; then
   install -m 0644 "$tmp/report.html" "$report"
 elif ! cmp -s "$tmp/report.html" "$report"; then
   printf 'FAIL dependency license report is stale; run %s generate\n' "$0" >&2
+  # Show what differs: the report can vary by host OS, so CI output is the reference.
+  diff -u "$report" "$tmp/report.html" | sed -n '1,300p' >&2 || true
   exit 1
 fi
 
