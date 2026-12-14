@@ -9,6 +9,10 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ## [Unreleased]
 
+### Fixed
+
+- `AGENTS.md` is a real symlink to `CLAUDE.md` again; the broken link target made Linux checkouts fail and turned the `ci` and `security` workflows red.
+
 ### Added
 - Windows support end-to-end: `synapsed` binds TCP `127.0.0.1:9477` (loopback
   only; `--allow-remote` required for wider binds), `synx`/`synx_fast`/
