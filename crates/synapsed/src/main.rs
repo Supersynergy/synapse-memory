@@ -365,11 +365,11 @@ async fn main() -> Result<()> {
             &file,
             OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_URI,
         ) {
-            Ok(c) => {
+            Ok(mut c) => {
                 let _ = c.pragma_update(None, "mmap_size", 1_073_741_824_i64);
                 let _ = c.pragma_update(None, "cache_size", -262_144_i64);
                 let _ = c.pragma_update(None, "temp_store", 2_i64);
-                configure_sql_sandbox(&c, sql_deadline.clone());
+                configure_sql_sandbox(&mut c, sql_deadline.clone());
                 Some(c)
             }
             Err(e) => {
@@ -1055,7 +1055,7 @@ async fn dispatch(state: &State, req: Request) -> Response {
                     .as_ref()
                     .ok_or_else(|| "sql_conn unavailable".to_string())?;
                 let mut stmt = conn.prepare_cached(&query).map_err(|e| e.to_string())?;
-                let cols: Vec<String> = stmt.column_names().iter().map(|s| s.to_string()).collect();
+                let cols: Vec<String> = stmt.column_names().map(|s| s.to_string()).collect();
                 let n_cols = cols.len();
                 let rusq_params: Vec<rusqlite::types::Value> = params
                     .iter()
@@ -1133,7 +1133,7 @@ fn audit(state: &State, action: AuditAction, target: &str, meta: Option<&str>) {
 /// Sandbox the raw-Sql connection: authorizer whitelist (read-only: SELECT,
 /// READ, FUNCTION, RECURSIVE, TRANSACTION) so `ATTACH`/`PRAGMA`/writes fail,
 /// plus a progress handler that interrupts queries past `sql_deadline`.
-fn configure_sql_sandbox(conn: &rusqlite::Connection, deadline: Arc<PlMutex<Instant>>) {
+fn configure_sql_sandbox(conn: &mut rusqlite::Connection, deadline: Arc<PlMutex<Instant>>) {
     use rusqlite::hooks::{AuthAction, AuthContext, Authorization};
     if let Err(e) = conn.authorizer(Some(|ctx: AuthContext<'_>| {
         match ctx.action {
