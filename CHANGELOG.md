@@ -11,6 +11,10 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 
 ### Fixed
 
+- `portable-release` is green again: license report regenerated with cargo-about 0.9.0; yanked serde/serde_core/serde_derive/pin-project-lite and unsound rustix 1.1.4 updated; basic-toml (unmaintained, build-time only) and the nightly-only curve25519-dalek AVX-512 advisory are allowed in the portable deny/audit lists with rationale.
+
+### Fixed
+
 - `AGENTS.md` is a real symlink to `CLAUDE.md` again; the broken link target made Linux checkouts fail and turned the `ci` and `security` workflows red.
 - Security audit is green again: rustls, rustls-webpki, webpki-roots, tokio, zstd, url and serde_json updated; rusqlite 0.39 → 0.42 (bundled SQLite/SQLCipher with the CVE-2026-119375 fix); optional `import-parquet` moves to parquet/arrow 58 (patched thrift and arrow-data). chrono (unmaintained, no fix) and the nightly-only curve25519-dalek AVX-512 bug are ignored with rationale.
 - Clippy `type_complexity` in synapse-provenance.

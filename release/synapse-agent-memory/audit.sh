@@ -76,6 +76,11 @@ allowed=(
   $'RUSTSEC-2026-0173\tproc-macro-error2@2.0.1'
   # smallstr@0.3.1 ← yrs (CRDT store, synapse-core). Unmaintained.
   $'RUSTSEC-2026-0215\tsmallstr@0.3.1'
+  # basic-toml@0.1.10 (proc-macro) ← i18n-config ← i18n-embed-fl ← age. Unmaintained.
+  $'RUSTSEC-2026-0374\tbasic-toml@0.1.10'
+  # curve25519-dalek@4.1.3 ← ed25519-dalek 2. AVX-512 backend bug only affects
+  # nightly builds with runtime backend selection; release builds are stable.
+  $'RUSTSEC-2026-0620\tcurve25519-dalek@4.1.3'
 )
 if [ "${#allowed[@]}" -gt 0 ]; then
   printf '%s\n' "${allowed[@]}" >"$closure.allowed"

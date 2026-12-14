@@ -6,6 +6,8 @@ ignore = [
   "RUSTSEC-2024-0436", # paste — via statrs/nalgebra
   "RUSTSEC-2026-0173", # proc-macro-error2 — via age
   "RUSTSEC-2026-0215", # smallstr — via yrs
+  "RUSTSEC-2026-0374", # basic-toml — via i18n-config <- i18n-embed-fl <- age (build-time proc-macro)
+  "RUSTSEC-2026-0620", # curve25519-dalek 4.1.3 AVX-512 backend: nightly-only runtime selection, not enabled
 ]
 
 [licenses]
