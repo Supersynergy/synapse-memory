@@ -329,9 +329,9 @@ pub fn verify_signature(rec: &ProvenanceRecord, public_key: &VerifyingKey) -> Re
 /// Load every provenance row keyed by its chain_hash — parent_hash pointers
 /// reference a parent's *chain hash*, not its doc_id, so walking a chain
 /// needs this index (bd -ymy).
-fn records_by_chain_hash(
-    conn: &Connection,
-) -> Result<std::collections::HashMap<Vec<u8>, ProvenanceRecord>> {
+type RecordsByChainHash = std::collections::HashMap<Vec<u8>, ProvenanceRecord>;
+
+fn records_by_chain_hash(conn: &Connection) -> Result<RecordsByChainHash> {
     let mut stmt = conn.prepare(
         "SELECT doc_id, agent_id, agent_version, source_uri, signature, parent_hash, content_hash, ts
          FROM provenance",
