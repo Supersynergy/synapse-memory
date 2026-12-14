@@ -15,6 +15,7 @@ Versioning: [Semantic Versioning](https://semver.org/spec/v2.0.0.html)
 - Security audit is green again: rustls, rustls-webpki, webpki-roots, tokio, zstd, url and serde_json updated; rusqlite 0.39 → 0.42 (bundled SQLite/SQLCipher with the CVE-2026-119375 fix); optional `import-parquet` moves to parquet/arrow 58 (patched thrift and arrow-data). chrono (unmaintained, no fix) and the nightly-only curve25519-dalek AVX-512 bug are ignored with rationale.
 - Clippy `type_complexity` in synapse-provenance.
 - CI and release-matrix macOS jobs move from retired `macos-13`/`macos-14` images to `macos-15-intel`/`macos-15`.
+- Regenerated the portable third-party license report; macOS x64 CI leg is signal-only (no prebuilt ONNX Runtime for x86_64-apple-darwin).
 
 ### Added
 - Windows support end-to-end: `synapsed` binds TCP `127.0.0.1:9477` (loopback
